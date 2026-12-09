@@ -88,7 +88,7 @@ def make_audio(text, out_wav, work):
                 try:
                     gemini_tts(text, voice, model, key, raw)
                     d = duration(raw)
-                    if not 4 <= d <= 45:
+                    if not 4 <= d <= 75:
                         raise RuntimeError(f"unexpected audio length {d:.1f}s")
                     shutil.move(raw, out_wav)
                     return "gemini:" + model + ":" + voice
